@@ -1,0 +1,35 @@
+variable "aws_region" {
+  description = "AWS region to deploy into."
+  type        = string
+  default     = "eu-central-1"
+}
+
+variable "project_name" {
+  description = "Prefix for resource names and the project tag."
+  type        = string
+  default     = "betting-demo"
+}
+
+variable "environment" {
+  description = "Environment name, used in tags."
+  type        = string
+  default     = "dev"
+}
+
+variable "db_instance_class" {
+  description = "RDS instance class (used in a later phase)."
+  type        = string
+  default     = "db.t4g.micro"
+}
+
+variable "desired_count" {
+  description = "Number of app tasks to run (used in a later phase)."
+  type        = number
+  default     = 1
+}
+
+variable "alarm_email" {
+  description = "Email for alarm notifications. Leave empty to skip."
+  type        = string
+  default     = ""
+}
