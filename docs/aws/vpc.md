@@ -39,6 +39,3 @@ Free. The VPC, subnets, route tables and internet gateway have no charge. (A NAT
 - Use three availability zones
 - Add VPC flow logs
 - Keep the network in its own Terraform state or module
-
-## Interview answer (30 seconds)
-"I built a VPC with two public subnets in separate availability zones, an internet gateway and a route table. A subnet is public because its route table points at the gateway. I skipped private subnets and the NAT gateway to keep the demo cheap, and I would use them in production. I also hit a service control policy that blocked my region, traced it from the error message, and switched to the region assigned to my account."
