@@ -9,3 +9,8 @@ output "caller_arn" {
   value       = data.aws_caller_identity.current.arn
   sensitive   = true
 }
+
+output "ecr_repository_url" {
+  value     = aws_ecr_repository.app.repository_url
+  sensitive = true # contains your account ID
+}
