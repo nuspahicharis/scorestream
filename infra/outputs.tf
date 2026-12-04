@@ -14,3 +14,11 @@ output "ecr_repository_url" {
   value     = aws_ecr_repository.app.repository_url
   sensitive = true # contains your account ID
 }
+
+output "db_endpoint" {
+  value = aws_db_instance.main.address
+}
+
+output "db_secret_arn" {
+  value = aws_secretsmanager_secret.db_password.arn
+}
