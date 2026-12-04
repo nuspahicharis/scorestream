@@ -33,3 +33,9 @@ variable "alarm_email" {
   type        = string
   default     = ""
 }
+
+variable "vpc_cidr" {
+  description = "IP range for the VPC."
+  type        = string
+  default     = "10.0.0.0/16"
+}
