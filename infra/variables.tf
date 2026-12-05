@@ -45,3 +45,9 @@ variable "kafka_image" {
   type        = string
   default     = "apache/kafka:3.9.0"
 }
+
+variable "health_check_path" {
+  description = "Path the load balancer polls to check the app is healthy."
+  type        = string
+  default     = "/actuator/health"
+}
