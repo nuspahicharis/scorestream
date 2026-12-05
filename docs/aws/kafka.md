@@ -4,7 +4,7 @@
 
 Kafka runs as a single-broker container on ECS Fargate. It uses KRaft mode, so there is no ZooKeeper: the same process acts as both broker and controller. **AWS Cloud Map** gives the broker a private DNS name, `kafka.betting-demo.local`, which always points at the task's current IP address.
 
-Defined in `infra/discovery.tf` and `infra/kafka.tf`, with the image set by the `kafka_image` variable in `infra/variables.tf`.
+Defined in `../../infra/discovery.tf` and `infra/kafka.tf`, with the image set by the `kafka_image` variable in `infra/variables.tf`.
 
 ## Why
 
