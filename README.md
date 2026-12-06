@@ -18,7 +18,7 @@ It is a hands-on project: the goal was to build a realistic slice of a betting b
 
 ## What it does
 
-- **Place a bet** (`POST /bets`) with an `Idempotency-Key` header. Retrying the same request returns the original bet instead of creating a second one.
+- **Place a bet** (`POST /api/v1/bets`) with an `Idempotency-Key` header. Retrying the same request returns the original bet instead of creating a second one.
 - **Get, cancel and settle** a bet. A bet moves through a small state machine, and invalid transitions are rejected.
 - **Publish a `BetPlaced` event** to Kafka after a new bet is saved.
 - **Consume that event** and update `selection_stats` (bet count and total stake per selection), exactly once in effect even though Kafka delivers at least once.
@@ -50,7 +50,7 @@ cd betting
 ### Try it
 
 ```bash
-curl -i -X POST http://localhost:8080/bets \
+curl -i -X POST http://localhost:8080/api/v1/bets \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: demo-1" \
   -d '{"userId":"user-1","selectionId":"match-1","stake":10.00,"odds":2.00}'
@@ -60,7 +60,7 @@ PowerShell:
 
 ```powershell
 $body = '{"userId":"user-1","selectionId":"match-1","stake":10.00,"odds":2.00}'
-Invoke-WebRequest -Method Post -Uri http://localhost:8080/bets `
+Invoke-WebRequest -Method Post -Uri http://localhost:8080/api/v1/bets `
   -Headers @{ "Idempotency-Key" = "demo-1" } -ContentType "application/json" `
   -Body $body -SkipHttpErrorCheck | Select-Object StatusCode, Content
 ```
@@ -92,14 +92,14 @@ The unit tests use Mockito and need nothing running. The default `BettingApplica
 
 | Method | Path | Description |
 |---|---|---|
-| `POST` | `/bets` | Place a bet. Requires an `Idempotency-Key` header. `201` for a new bet, `200` when replaying a known key. |
+| `POST` | `/api/v1/bets` | Place a bet. Requires an `Idempotency-Key` header. `201` for a new bet, `200` when replaying a known key. |
 
 Get, cancel and settle endpoints are exposed by `BetController`. Errors are returned in one consistent shape by a global exception handler (`ApiError`), including a list of field violations for validation failures.
 
 ## Architecture
 
 ```
-            POST /bets
+            POST /api/v1/bets
  client ───────────────▶  BetController
                               │
                               ▼
