@@ -3,6 +3,7 @@ package com.haris.betting.bet;
 import com.haris.betting.bet.dto.BetResponse;
 import com.haris.betting.bet.dto.PlaceBetRequest;
 import com.haris.betting.bet.dto.SettleBetRequest;
+import com.haris.betting.common.ApiPaths;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,7 +19,7 @@ import java.net.URI;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/bets")
+@RequestMapping(ApiPaths.V1 + "/bets")
 public class BetController {
 
     private final BetService service;
